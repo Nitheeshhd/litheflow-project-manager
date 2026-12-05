@@ -2,6 +2,10 @@
 
 Full-stack collaborative project management application built with **Node.js**, **Express**, **WebSockets (`ws`)**, and built-in **SQLite (`node:sqlite`)**.
 
+## Live Demo
+
+[https://litheflow-project-manager.onrender.com/](https://litheflow-project-manager.onrender.com/)
+
 ## Prerequisites
 - **Node.js v22.5+** (tested on **v24.14.0**, required for built-in `node:sqlite`)
 
