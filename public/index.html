@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LitheFlow — Collaborative Project Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Auth View -->
+  <div id="auth-screen" class="auth-screen hidden">
+    <div class="auth-backdrop"></div>
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="brand-row">
+          <div class="brand-logo" aria-hidden="true">
+            <span class="petal p1"></span>
+            <span class="petal p2"></span>
+            <span class="petal p3"></span>
+            <span class="petal p4"></span>
+          </div>
+          <div>
+            <h1 class="brand-title">LitheFlow</h1>
+            <p class="brand-sub">Collaborative Boards &amp; Real-Time Team OS</p>
+          </div>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+        </div>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <div class="field">
+          <label for="login-email">Work Email</label>
+          <input id="login-email" type="email" placeholder="darlene@litheflow.io" required />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" placeholder="Enter your password" required />
+        </div>
+        <div id="login-error" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-lime btn-full">Sign In to Workspace</button>
+
+        <div class="demo-divider"><span>Instant Demo Accounts (password: demo1234)</span></div>
+        <div id="demo-users-list" class="demo-users-grid"></div>
+      </form>
+
+      <form id="register-form" class="auth-form hidden">
+        <div class="field">
+          <label for="reg-name">Full Name</label>
+          <input id="reg-name" type="text" placeholder="Alex Rivera" required />
+        </div>
+        <div class="field">
+          <label for="reg-email">Work Email</label>
+          <input id="reg-email" type="email" placeholder="alex@company.com" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="reg-role">Role</label>
+            <input id="reg-role" type="text" placeholder="Product Engineer" value="Product Engineer" />
+          </div>
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <input id="reg-password" type="password" placeholder="Min 6 chars" minlength="6" required />
+          </div>
+        </div>
+        <div id="register-error" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-lime btn-full">Create Workspace Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <div class="brand-logo" aria-hidden="true">
+            <span class="petal p1"></span>
+            <span class="petal p2"></span>
+            <span class="petal p3"></span>
+            <span class="petal p4"></span>
+          </div>
+          <span class="brand-name">LitheFlow</span>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          </span>
+          <span>Team Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="boards">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="14" rx="1.5"/></svg>
+          </span>
+          <span>Project Boards</span>
+        </button>
+        <button class="nav-item" data-view="tasks">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </span>
+          <span>My Tasks</span>
+        </button>
+        <button class="nav-item" data-view="team">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <span>Team Members</span>
+        </button>
+        <button class="nav-item" data-view="calendar">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </span>
+          <span>Deadlines</span>
+        </button>
+        <button class="nav-item" data-view="reports">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>
+          </span>
+          <span>Reports</span>
+        </button>
+      </nav>
+
+      <!-- Purple Promo / Quick Create Card (inspired by Reference Image 2) -->
+      <div class="sidebar-promo">
+        <div class="promo-pill">
+          <span class="ws-dot" id="ws-status-dot"></span>
+          <span id="ws-status-text">Live Sync Active</span>
+        </div>
+        <h4>Launch a Group Project</h4>
+        <p>Invite teammates, organize Kanban boards, and sync updates via WebSockets.</p>
+        <button id="promo-new-project-btn" class="btn btn-dark btn-full">+ Create Project</button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </span>
+          <span>Settings</span>
+        </button>
+        <button id="logout-btn" class="nav-item danger">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </span>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <div class="greeting-row">
+              <span class="greeting-muted">Hello,</span>
+              <h2 id="topbar-username" class="greeting-name">Darlene Robertson</h2>
+              <span id="topbar-tier" class="tier-pill">Admin</span>
+            </div>
+            <p id="topbar-subtitle" class="topbar-subtitle">Check &amp; manage your collaborative projects in real time.</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="global-search" type="search" placeholder="Search projects, tasks, teammates..." autocomplete="off" />
+            <div id="global-search-results" class="search-dropdown hidden"></div>
+          </div>
+
+          <button id="theme-toggle-btn" class="icon-btn" title="Switch Theme (Obsidian / Lithe)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+
+          <div class="notif-wrap">
+            <button id="notif-btn" class="icon-btn" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span id="notif-badge" class="notif-badge hidden">0</span>
+            </button>
+            <div id="notif-dropdown" class="notif-dropdown hidden">
+              <div class="notif-dropdown-header">
+                <span>Notifications</span>
+                <button id="mark-all-read-btn" class="text-btn">Mark all read</button>
+              </div>
+              <div id="notif-list" class="notif-list"></div>
+            </div>
+          </div>
+
+          <button id="user-profile-btn" class="avatar-btn" title="Account settings">
+            <span id="topbar-avatar" class="avatar">DR</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Views Container -->
+      <main id="view-container" class="view-container"></main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Project Modal -->
+  <div id="project-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="project-modal-title">Create Group Project</h3>
+        <button class="icon-btn close-modal" data-close-modal="project-modal">&times;</button>
+      </div>
+      <form id="project-form" class="modal-form">
+        <input type="hidden" id="pm-id" />
+        <div class="field">
+          <label for="pm-name">Project Name</label>
+          <input id="pm-name" type="text" placeholder="e.g., Q3 Mobile App Launch" required />
+        </div>
+        <div class="field">
+          <label for="pm-desc">Description</label>
+          <textarea id="pm-desc" rows="3" placeholder="What is the team building together?"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="pm-category">Category</label>
+            <select id="pm-category">
+              <option value="Product">Product</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Design">Design</option>
+              <option value="Platform">Platform</option>
+              <option value="Customer">Customer</option>
+              <option value="Marketing">Marketing</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pm-due">Target Deadline</label>
+            <input id="pm-due" type="date" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Card Accent Color</label>
+          <div id="pm-colors" class="color-swatches">
+            <button type="button" class="swatch active" data-color="#D9F97A" style="background:#D9F97A"></button>
+            <button type="button" class="swatch" data-color="#B388FF" style="background:#B388FF"></button>
+            <button type="button" class="swatch" data-color="#F5CB6B" style="background:#F5CB6B"></button>
+            <button type="button" class="swatch" data-color="#86EFAC" style="background:#86EFAC"></button>
+            <button type="button" class="swatch" data-color="#FB7185" style="background:#FB7185"></button>
+          </div>
+        </div>
+        <div class="field" id="pm-members-wrap">
+          <label>Invite Team Members</label>
+          <div id="pm-members-picker" class="member-chips-picker"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="project-modal">Cancel</button>
+          <button type="submit" class="btn btn-lime" id="pm-submit-btn">Create Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Task Modal -->
+  <div id="create-task-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Create Task Card</h3>
+        <button class="icon-btn close-modal" data-close-modal="create-task-modal">&times;</button>
+      </div>
+      <form id="create-task-form" class="modal-form">
+        <div class="field-row">
+          <div class="field">
+            <label for="ct-project">Group Project</label>
+            <select id="ct-project" required></select>
+          </div>
+          <div class="field">
+            <label for="ct-column">Board Column</label>
+            <select id="ct-column" required></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="ct-title">Task Title</label>
+          <input id="ct-title" type="text" placeholder="e.g., Implement WebSocket reconnect banner" required />
+        </div>
+        <div class="field">
+          <label for="ct-desc">Description</label>
+          <textarea id="ct-desc" rows="3" placeholder="Acceptance criteria, context, or links..."></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="ct-priority">Priority</label>
+            <select id="ct-priority">
+              <option value="urgent">Urgent</option>
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ct-due">Due Date</label>
+            <input id="ct-due" type="date" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="ct-tags">Tags (comma separated)</label>
+          <input id="ct-tags" type="text" placeholder="Frontend, Sprint 4, API" />
+        </div>
+        <div class="field">
+          <label>Assign Team Members</label>
+          <div id="ct-assignees-picker" class="member-chips-picker"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="create-task-modal">Cancel</button>
+          <button type="submit" class="btn btn-lime">Create Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Task Detail & Real-Time Comments Drawer -->
+  <div id="task-drawer-backdrop" class="drawer-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="task-drawer" class="task-drawer"></div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
